@@ -1992,11 +1992,38 @@ main {
 .social img {
   width: 20px;
 }
-.connect a,
+.connect .link a,
 .connect p {
   color: #24332b;
   font-size: 15px;
 }
+
+.connect .link a {
+  align-self: flex-start;
+  line-height: 1.5;
+  transition:
+    color 0.3s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.connect .link a:hover,
+.connect .link a:focus-visible {
+  color: var(--main--);
+  transform: translateX(6px);
+}
+
+.connect .link a:focus-visible {
+  outline: 2px solid var(--gold--);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .connect .link a { transition: color 0.2s ease; }
+  .connect .link a:hover,
+  .connect .link a:focus-visible { transform: none; }
+}
+
 
 .connect form {
   display: flex;
